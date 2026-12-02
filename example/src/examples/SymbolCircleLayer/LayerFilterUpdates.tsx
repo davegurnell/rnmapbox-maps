@@ -1,18 +1,14 @@
-import {
-  type ComponentProps,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from 'react';
+import React from 'react';
 import { Button, StyleSheet, Text, View } from 'react-native';
 import { CircleLayer, MapView, ShapeSource } from '@rnmapbox/maps';
 
 import { type ExampleWithMetadata } from '../common/ExampleMetadata'; // exclude-from-example-doc
 
+type Shape = React.ComponentProps<typeof ShapeSource>['shape'];
+
 // 36 points per layer, 6 of each name A–F.
 const NAMES = ['A', 'B', 'C', 'D', 'E', 'F'];
-const points = (west: number): GeoJSON.FeatureCollection => ({
+const points = (west: number): Shape => ({
   type: 'FeatureCollection',
   features: Array.from({ length: 36 }, (_, i) => ({
     type: 'Feature',
@@ -64,7 +60,7 @@ const styleJSON = JSON.stringify({
 const rnPoints = points(3);
 
 type FilterExpression = NonNullable<
-  ComponentProps<typeof CircleLayer>['filter']
+  React.ComponentProps<typeof CircleLayer>['filter']
 >;
 
 type Scenario = {
@@ -103,15 +99,17 @@ const LAYERS = [
 ];
 
 const LayerFilterUpdates = () => {
-  const map = useRef<MapView>(null);
-  const [mapKey, setMapKey] = useState(0);
-  const [scenario, setScenario] = useState<Scenario | undefined>();
-  const [counts, setCounts] = useState<Record<string, number | undefined>>({});
+  const map = React.useRef<MapView>(null);
+  const [mapKey, setMapKey] = React.useState(0);
+  const [scenario, setScenario] = React.useState<Scenario | undefined>();
+  const [counts, setCounts] = React.useState<
+    Record<string, number | undefined>
+  >({});
 
   const filter = scenario?.filter;
   const expected = scenario?.expected ?? 36;
 
-  const refreshCounts = useCallback(async () => {
+  const refreshCounts = React.useCallback(async () => {
     const next: Record<string, number> = {};
     for (const layer of LAYERS) {
       const result = await map.current?.queryRenderedFeaturesInRect(
@@ -126,7 +124,7 @@ const LayerFilterUpdates = () => {
 
   // A filter change that fails natively doesn't re-render the map, so
   // onMapIdle alone isn't enough: re-query after every change.
-  useEffect(() => {
+  React.useEffect(() => {
     setCounts({});
     const timer = setTimeout(refreshCounts, 1500);
     return () => clearTimeout(timer);
