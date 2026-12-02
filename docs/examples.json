@@ -138,6 +138,21 @@
       },
       {
         "metadata": {
+          "title": "Layer filter updates (iOS bug repro)",
+          "tags": [
+            "CircleLayer",
+            "CircleLayer#filter",
+            "CircleLayer#existing"
+          ],
+          "docs": "\nChanges the `filter` of a style-defined layer (`existing`) and of a React-created layer, then counts the features drawn with `queryRenderedFeaturesInRect`.\n\nLeft: `style-circles`, defined in the style. Right: `rn-circles`, created with a `ShapeSource`. Each has 36 points, 6 of each name A–F.\n",
+          "excludeFromPercy": true
+        },
+        "fullPath": "example/src/examples/SymbolCircleLayer/LayerFilterUpdates.tsx",
+        "relPath": "SymbolCircleLayer/LayerFilterUpdates.tsx",
+        "name": "LayerFilterUpdates"
+      },
+      {
+        "metadata": {
           "title": "Partial feature updates",
           "tags": [
             "ShapeSource",
